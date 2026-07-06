@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Irfan Faqih</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables untuk Tema Warna */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f8fafc;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --bg-color: #f1f5f9;
+            --white: #ffffff;
+            --wa-color: #25D366;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Navigasi */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Hero (Beranda) */
+        #beranda {
+            padding: 120px 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 100vh;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-img img {
+            width: 300px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 15px 15px 0px var(--primary-dark);
+            border: 5px solid var(--white);
+        }
+
+        /* Styling Section Umum */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Card Layout untuk Pengalaman & Pendidikan */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+
+        .card h4 {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .card .date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: inline-block;
+            background: var(--secondary);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Keahlian & Tools */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Tombol WhatsApp Mengambang */
+        .fab-wa {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--wa-color);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            transition: transform 0.3s;
+        }
+
+        .fab-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #beranda {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 100px;
+            }
+            .hero-img img {
+                width: 250px;
+                height: 250px;
+                box-shadow: 10px 10px 0px var(--primary-dark);
+            }
+            nav ul {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="logo">Irfan Faqih.</div>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Section Beranda & Profil -->
+        <section id="beranda">
+            <div class="hero-text">
+                <h1>Halo, Saya <br><span>Irfan Faqih</span></h1>
+                <p>Seorang lulusan Universitas Islam Negeri (UIN) Syarif Hidayatullah Jakarta dengan konsentrasi Pendidikan Fisika. Memiliki minat yang besar di bidang pendidikan, fisika, pengembangan media pembelajaran, matematika, dan teknologi. Memiliki kemampuan analitis dan komunikasi yang kuat, serta bersikap terbuka terhadap pengalaman baru dan mudah beradaptasi di lingkungan yang dinamis.</p>
+            </div>
+            <div class="hero-img">
+                <!-- NAMA FILE FOTO SUDAH DIPERBARUI DI BAWAH INI -->
+                <img src="irfanfoto.jpg" alt="Foto Irfan Faqih">
+            </div>
+        </section>
+
+        <!-- Section Pengalaman Kerja -->
+        <section id="pengalaman">
+            <h2 class="section-title">Pengalaman Kerja</h2>
+            <div class="card-grid">
+                
+                <div class="card">
+                    <h3>Guru Fisika</h3>
+                    <h4>SMA Taruna Mandiri Pamulang</h4>
+                    <span class="date"><i class="far fa-calendar-alt"></i> 2024–2026</span>
+                    <ul>
+                        <li>Merancang dan menyampaikan materi pembelajaran sains yang menarik dan sesuai dengan kurikulum untuk mendukung berbagai kebutuhan belajar siswa.</li>
+                        <li>Menyederhanakan konsep-konsep ilmiah yang kompleks guna meningkatkan pemahaman dan retensi belajar siswa.</li>
+                        <li>Menilai perkembangan siswa melalui evaluasi formatif dan sumatif serta memberikan umpan balik yang terarah.</li>
+                        <li>Bertindak sebagai mentor dan pelatih bagi siswa yang mempersiapkan diri untuk Olimpiade Sains Nasional (OSN), membimbing mereka dalam materi tingkat lanjut dan strategi penyelesaian masalah.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Tutor Matematika, Fisika, Umum</h3>
+                    <h4>Homeschooling Entrepreneur Jakarta Selatan</h4>
+                    <span class="date"><i class="far fa-calendar-alt"></i> 2023–2024</span>
+                    <ul>
+                        <li>Memberikan bimbingan akademik bagi siswa berkebutuhan khusus (ADHD dan Speech Delay/keterlambatan bicara) serta siswa korban perundungan (bullying) dari tingkat SD hingga SMA.</li>
+                        <li>Merancang materi pembelajaran yang menarik dengan mengadaptasi kurikulum umum maupun kurikulum khusus.</li>
+                        <li>Membantu siswa membangun rasa percaya diri melalui diskusi dan penguatan mental dalam lingkungan pendidikan yang inklusif.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Guru Fisika</h3>
+                    <h4>Madrasah Aliyah Khas Kempek Cirebon</h4>
+                    <span class="date"><i class="far fa-calendar-alt"></i> 2022–2023</span>
+                    <ul>
+                        <li>Mengembangkan dan menerapkan rencana pelaksanaan pembelajaran (RPP) yang menarik dan selaras dengan kurikulum.</li>
+                        <li>Menjelaskan konsep fisika yang kompleks dengan cara yang mudah dipahami untuk memastikan pengalaman belajar yang bermakna bagi siswa.</li>
+                        <li>Menilai kinerja siswa dan memberikan umpan balik yang konstruktif.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Tutor Matematika dan Fisika</h3>
+                    <h4>Primagama Cirendeu</h4>
+                    <span class="date"><i class="far fa-calendar-alt"></i> 2019–2021</span>
+                    <ul>
+                        <li>Memberikan bimbingan akademik mata pelajaran matematika dan fisika untuk siswa SMP dan SMA.</li>
+                        <li>Berkolaborasi dengan siswa untuk menyelesaikan tugas dan pekerjaan rumah (PR) yang diberikan oleh sekolah mereka.</li>
+                        <li>Menekankan pentingnya kebiasaan belajar yang baik dengan membangun rasa percaya diri siswa melalui strategi penguatan positif (positive reinforcement).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section Pendidikan -->
+        <section id="pendidikan">
+            <h2 class="section-title">Pendidikan Formal</h2>
+            <div class="card-grid">
+                
+                <div class="card">
+                    <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3>Universitas Muhammadiyah Prof. Dr. Hamka</h3>
+                    <h4>Sekolah Pascasarjana</h4>
+                    <p style="color: var(--text-light);">Mahasiswa Magister (S2) Administrasi Pendidikan</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-university" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3>UIN Syarif Hidayatullah Jakarta</h3>
+                    <h4>Fakultas Ilmu Tarbiyah dan Keguruan</h4>
+                    <p style="color: var(--text-light);">Sarjana (S1) Pendidikan Fisika</p>
+                    <span class="date" style="margin-top: 10px; background: #e0f2fe; color: var(--primary-dark);">IPK: 3.27 / 4.00</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section Keahlian & Organisasi -->
+        <section id="keahlian">
+            <h2 class="section-title">Keahlian & Perangkat Lunak</h2>
+            <div class="skills-wrapper">
+                <div class="skill-tag"><i class="fab fa-microsoft"></i> Microsoft Office</div>
+                <div class="skill-tag"><i class="fab fa-google"></i> Google Workspace</div>
+                <div class="skill-tag"><i class="fas fa-palette"></i> Photoshop</div>
+                <div class="skill-tag"><i class="fas fa-pen-nib"></i> Canva</div>
+                <div class="skill-tag"><i class="fas fa-video"></i> Capcut</div>
+                <div class="skill-tag"><i class="fas fa-gamepad"></i> Quizziz</div>
+                <div class="skill-tag"><i class="fas fa-laptop-code"></i> Educaplay</div>
+                <div class="skill-tag"><i class="fas fa-chalkboard-teacher"></i> Socrative</div>
+                <div class="skill-tag"><i class="fas fa-puzzle-piece"></i> Wordwall</div>
+                <div class="skill-tag"><i class="fas fa-robot"></i> Gemini AI</div>
+            </div>
+
+            <div style="margin-top: 50px; text-align: center;">
+                <h3 style="margin-bottom: 20px; color: var(--primary-dark);">Pengalaman Organisasi</h3>
+                <div class="skills-wrapper">
+                    <div class="skill-tag">Himpunan Mahasiswa Pendidikan Fisika UIN Jakarta</div>
+                    <div class="skill-tag">Ikatan Himpunan Mahasiswa Fisika Indonesia</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Tombol Mengambang WhatsApp dengan Animasi Denyut (Pulse) -->
+    <a href="https://wa.me/628976644269?text=Halo%20Irfan,%20saya%20melihat%20portofolio%20website%20Anda%20dan%20tertarik%20untuk%20menghubungi%20Anda." class="fab-wa" target="_blank" title="Hubungi via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
